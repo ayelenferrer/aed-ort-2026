@@ -1,0 +1,24 @@
+package dominio;
+
+import tads.Cola;
+
+public class Aeropuerto {
+    private String codigo;
+    private String nombre;
+    private Cola<Vuelo> colaVuelos;
+
+    public Aeropuerto(String codigo, String nombre) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.colaVuelos = new Cola<>();
+    }
+
+    public String getCodigo() { return codigo; }
+    public String getNombre() { return nombre; }
+    public Cola<Vuelo> getColaVuelos() { return colaVuelos; }
+
+    @Override
+    public String toString() {
+        return codigo + ";" + nombre;
+    }
+}
