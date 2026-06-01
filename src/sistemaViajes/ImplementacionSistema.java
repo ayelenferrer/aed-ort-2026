@@ -1,22 +1,67 @@
 package sistemaViajes;
 
-//Agregar aquí nombres y números de estudiante de los integrantes del equipo
+import dominio.Aeropuerto;
+import dominio.Pasajero;
+import dominio.Vuelo;
+import tads.Lista;
+
 public class ImplementacionSistema implements Sistema {
+
+    private Lista<Pasajero> pasajeros;
+    private Lista<Pasajero>[] pasajerosPorCategoria;
+    private Lista<Aeropuerto> aeropuertos;
+    private Lista<Vuelo> vuelos;
 
     @Override
     public Retorno inicializarSistema() {
-        return Retorno.noImplementada();
+        pasajeros = new Lista<>();
+        pasajerosPorCategoria = new Lista[4];
+        for (int i = 0; i < 4; i++) {
+            pasajerosPorCategoria[i] = new Lista<>();
+        }
+        aeropuertos = new Lista<>();
+        vuelos = new Lista<>();
+        return Retorno.ok();
     }
 
     @Override
     public Retorno registrarPasajero(String cedula, String nombre, int edad, Categoria categoria) {
-        return Retorno.noImplementada();
+        if (cedula == null || cedula.isEmpty() ||
+            nombre == null || nombre.isEmpty() ||
+            categoria == null) {
+            return Retorno.error1();
+        }
+        if (!cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
+            return Retorno.error2();
+        }
+        if (edad < 0) {
+            return Retorno.error3();
+        }
+        for (int i = 0; i < pasajeros.tamaño(); i++) {
+            if (pasajeros.obtener(i).getCedula().equals(cedula)) {
+                return Retorno.error4();
+            }
+        }
+        Pasajero nuevo = new Pasajero(cedula, nombre, edad, categoria);
+        pasajeros.agregar(nuevo);
+        pasajerosPorCategoria[categoria.getIndice()].agregar(nuevo);
+        return Retorno.ok();
     }
 
-    @Override
-    public Retorno buscarPasajero(String cedula) {
-        return Retorno.noImplementada();
+@Override
+public Retorno buscarPasajero(String cedula) {
+    if (cedula == null || cedula.isEmpty() ||
+        !cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
+        return Retorno.error1();
     }
+    for (int i = 0; i < pasajeros.tamaño(); i++) {
+        Pasajero p = pasajeros.obtener(i);
+        if (p.getCedula().equals(cedula)) {
+            return Retorno.ok(p.toString());
+        }
+    }
+    return Retorno.error2();
+}
 
     @Override
     public Retorno listarPasajerosAscendente() {
@@ -52,7 +97,7 @@ public class ImplementacionSistema implements Sistema {
     public Retorno obtenerInformacionDeVuelo(String codigoDeVuelo) {
         return Retorno.noImplementada();
     }
-    
+
     @Override
     public Retorno abrirVuelo(String codigoDeVuelo) {
         return Retorno.noImplementada();
@@ -81,6 +126,5 @@ public class ImplementacionSistema implements Sistema {
     @Override
     public Retorno consultaDisponibilidad(int[][] matriz, int cantidad, Clase unaClase) {
         return Retorno.noImplementada();
-    } 
-
+    }
 }
