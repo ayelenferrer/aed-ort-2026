@@ -15,10 +15,21 @@ public class Pasajero {
         this.categoria = categoria;
     }
 
-    public String getCedula() { return cedula; }
-    public String getNombre() { return nombre; }
-    public int getEdad() { return edad; }
-    public Categoria getCategoria() { return categoria; }
+    public String getCedula() {
+        return cedula;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getEdad() {
+        return edad;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
 
     @Override
     public String toString() {

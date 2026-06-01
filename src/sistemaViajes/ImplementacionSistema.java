@@ -37,14 +37,14 @@ public class ImplementacionSistema implements Sistema {
         if (edad < 0) {
             return Retorno.error3();
         }
-        for (int i = 0; i < pasajeros.tamaño(); i++) {
+        for (int i = 0; i < pasajeros.getTamano(); i++) {
             if (pasajeros.obtener(i).getCedula().equals(cedula)) {
                 return Retorno.error4();
             }
         }
         Pasajero nuevo = new Pasajero(cedula, nombre, edad, categoria);
-        pasajeros.agregar(nuevo);
-        pasajerosPorCategoria[categoria.getIndice()].agregar(nuevo);
+        pasajeros.agregarFin(nuevo);
+        pasajerosPorCategoria[categoria.getIndice()].agregarFin(nuevo);
         return Retorno.ok();
     }
 
@@ -54,7 +54,7 @@ public Retorno buscarPasajero(String cedula) {
         !cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
         return Retorno.error1();
     }
-    for (int i = 0; i < pasajeros.tamaño(); i++) {
+    for (int i = 0; i < pasajeros.getTamano(); i++) {
         Pasajero p = pasajeros.obtener(i);
         if (p.getCedula().equals(cedula)) {
             return Retorno.ok(p.toString());
