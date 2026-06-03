@@ -73,11 +73,17 @@ public Retorno buscarPasajero(String cedula) {
         return Retorno.noImplementada();
     }
 
-    @Override
-    public Retorno listarPasajerosPorCategoría(Categoria unaCategoria) {
-        return Retorno.noImplementada();
+@Override
+public Retorno listarPasajerosPorCategoría(Categoria unaCategoria) {
+    String resultado = "";
+    Lista<Pasajero> lista = pasajerosPorCategoria[unaCategoria.getIndice()];
+    for (int i = 0; i < lista.getTamano(); i++) {
+        Pasajero p = lista.obtener(i);
+        if (i > 0) resultado += "|";
+        resultado += p.toString();
     }
-
+    return Retorno.ok(resultado);
+}
     @Override
     public Retorno registrarAeropuerto(String codigo, String nombre) {
         return Retorno.noImplementada();
