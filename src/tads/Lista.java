@@ -2,62 +2,82 @@ package tads;
 
 public class Lista<T> {
     private Nodo<T> cabeza;
-    private int tamaño;
+    private Nodo<T> ultimo;
+    private int tamano;
 
     public Lista() {
         this.cabeza = null;
-        this.tamaño = 0;
+        this.ultimo = null;
+        this.tamano = 0;
     }
 
-    public Nodo<T> getCabeza() { return cabeza; }
-    public void setCabeza(Nodo<T> cabeza) { this.cabeza = cabeza; }
-    public int getTamaño() { return tamaño; }
+    public Nodo<T> getCabeza() {
+        return cabeza;
+    }
+
+    public Nodo<T> getFin() {
+        return ultimo;
+    }
+
+    public void setCabeza(Nodo<T> cabeza) {
+        this.cabeza = cabeza;
+    }
+
+    public int getTamano() {
+        return tamano;
+    }
 
     public boolean esVacia() {
         return this.cabeza == null;
     }
 
-    public void agregar(T elemento) {
+    public void agregarFin(T elemento) {
         Nodo<T> nuevo = new Nodo<>(elemento);
         if (cabeza == null) {
             cabeza = nuevo;
         } else {
-            Nodo<T> actual = cabeza;
-            while (actual.siguiente != null) {
-                actual = actual.siguiente;
-            }
-            actual.siguiente = nuevo;
+            ultimo.siguiente = nuevo;
+            ultimo.siguiente.anterior = ultimo;
         }
-        tamaño++;
+        ultimo = nuevo;
+        tamano++;
     }
 
     public void agregarInicio(T elemento) {
         Nodo<T> nuevo = new Nodo<>(elemento);
-        nuevo.siguiente = cabeza;
-        cabeza = nuevo;
-        tamaño++;
+        if (cabeza == null){
+            ultimo = nuevo;
+        } else {
+            nuevo.siguiente = cabeza;
+            cabeza.anterior = nuevo;
+        }
+        cabeza =nuevo;
+        tamano++;
     }
 
     public void borrarInicio() {
         if (!this.esVacia()) {
             cabeza = cabeza.siguiente;
-            tamaño--;
+            if (cabeza != null) {
+                cabeza.anterior = null;
+            } else {
+                ultimo = null;
+            }
+            tamano--;
         }
     }
 
     public void borrarFin() {
-        if (esVacia()) return;
-        if (cabeza.siguiente == null) {
-            cabeza = null;
-            tamaño--;
-            return;
+        if (!this.esVacia()) {
+            if (cabeza.siguiente == null) {
+                cabeza = null;
+                ultimo = null;
+            } else {
+                ultimo = ultimo.anterior;
+                ultimo.siguiente = null;
+            }
+            tamano--;
         }
-        Nodo<T> actual = cabeza;
-        while (actual.siguiente.siguiente != null) {
-            actual = actual.siguiente;
-        }
-        actual.siguiente = null;
-        tamaño--;
     }
 
     public T obtener(int indice) {
@@ -70,19 +90,25 @@ public class Lista<T> {
     }
 
     public void eliminarNodo(T elemento) {
-        if (cabeza == null) return;
-        if (cabeza.valor.equals(elemento)) {
-            cabeza = cabeza.siguiente;
-            tamaño--;
-            return;
-        }
-        Nodo<T> actual = cabeza;
-        while (actual.siguiente != null && !actual.siguiente.valor.equals(elemento)) {
-            actual = actual.siguiente;
-        }
-        if (actual.siguiente != null) {
-            actual.siguiente = actual.siguiente.siguiente;
-            tamaño--;
+        if (!this.esVacia()) {
+            if (cabeza.valor.equals(elemento)) {
+                borrarInicio();
+            } else {
+                Nodo<T> actual = cabeza;
+                while (actual != null && !actual.valor.equals(elemento)) {
+                    actual = actual.siguiente;
+                }
+                if (actual != null) {
+                    if(actual.siguiente != null) {
+                        actual.anterior.siguiente = actual.siguiente;
+                        actual.siguiente.anterior = actual.anterior;
+                    } else {
+                        actual.anterior.siguiente = null;
+                        ultimo = actual.anterior;
+                    }
+                    tamano--;
+                }
+            }
         }
     }
 
@@ -91,26 +117,26 @@ public class Lista<T> {
         T eliminado;
         if (indice == 0) {
             eliminado = cabeza.valor;
-            cabeza = cabeza.siguiente;
+            borrarInicio();
+        } else if (indice == tamano - 1) {
+            eliminado = ultimo.valor;
+            borrarFin();
         } else {
-            Nodo<T> anterior = cabeza;
-            for (int i = 0; i < indice - 1; i++) {
-                anterior = anterior.siguiente;
+            Nodo<T> actual = cabeza;
+            for (int i = 0; i < indice; i++) {
+                actual = actual.siguiente;
             }
-            eliminado = anterior.siguiente.valor;
-            anterior.siguiente = anterior.siguiente.siguiente;
+            eliminado = actual.valor;
+            actual.anterior.siguiente = actual.siguiente;
+            actual.siguiente.anterior = actual.anterior;
+            tamano--;
         }
-        tamaño--;
         return eliminado;
     }
 
     private void verificarIndice(int indice) {
-        if (indice < 0 || indice >= tamaño) {
+        if (indice < 0 || indice >= tamano) {
             throw new IndexOutOfBoundsException("Índice inválido: " + indice);
         }
-    }
-
-    public int tamaño() {
-        return tamaño;
     }
 }

@@ -42,6 +42,6 @@ public class Vuelo {
     public String toString() {
         return origen.getCodigo() + ":" + destino.getCodigo() + ";" +
                codigoVuelo + ";" + capacidad + ";" + costoEnDolares + ";" +
-               estado.getTexto() + ";" + reservas.tamaño() + ";" + confirmados.tamaño();
+               estado.getTexto() + ";" + reservas.getTamano() + ";" + confirmados.getTamano();
     }
 }
