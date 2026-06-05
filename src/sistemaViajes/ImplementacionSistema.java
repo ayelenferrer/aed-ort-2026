@@ -48,20 +48,20 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok();
     }
 
-@Override
-public Retorno buscarPasajero(String cedula) {
-    if (cedula == null || cedula.isEmpty() ||
-        !cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
-        return Retorno.error1();
-    }
-    for (int i = 0; i < pasajeros.getTamano(); i++) {
-        Pasajero p = pasajeros.obtener(i);
-        if (p.getCedula().equals(cedula)) {
-            return Retorno.ok(p.toString());
+    @Override
+    public Retorno buscarPasajero(String cedula) {
+        if (cedula == null || cedula.isEmpty() ||
+            !cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
+            return Retorno.error1();
         }
+        for (int i = 0; i < pasajeros.getTamano(); i++) {
+            Pasajero p = pasajeros.obtener(i);
+            if (p.getCedula().equals(cedula)) {
+                return Retorno.ok(p.toString());
+            }
+        }
+        return Retorno.error2();
     }
-    return Retorno.error2();
-}
 
     @Override
     public Retorno listarPasajerosAscendente() {
@@ -73,17 +73,18 @@ public Retorno buscarPasajero(String cedula) {
         return Retorno.noImplementada();
     }
 
-@Override
-public Retorno listarPasajerosPorCategoría(Categoria unaCategoria) {
-    String resultado = "";
-    Lista<Pasajero> lista = pasajerosPorCategoria[unaCategoria.getIndice()];
-    for (int i = 0; i < lista.getTamano(); i++) {
-        Pasajero p = lista.obtener(i);
-        if (i > 0) resultado += "|";
-        resultado += p.toString();
+    @Override
+    public Retorno listarPasajerosPorCategoría(Categoria unaCategoria) {
+        String resultado = "";
+        Lista<Pasajero> lista = pasajerosPorCategoria[unaCategoria.getIndice()];
+        for (int i = 0; i < lista.getTamano(); i++) {
+            Pasajero p = lista.obtener(i);
+            if (i > 0) resultado += "|";
+            resultado += p.toString();
+        }
+        return Retorno.ok(resultado);
     }
-    return Retorno.ok(resultado);
-}
+
     @Override
     public Retorno registrarAeropuerto(String codigo, String nombre) {
         return Retorno.noImplementada();

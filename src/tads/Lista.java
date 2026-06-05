@@ -11,21 +11,10 @@ public class Lista<T> {
         this.tamano = 0;
     }
 
-    public Nodo<T> getCabeza() {
-        return cabeza;
-    }
-
-    public Nodo<T> getFin() {
-        return ultimo;
-    }
-
-    public void setCabeza(Nodo<T> cabeza) {
-        this.cabeza = cabeza;
-    }
-
-    public int getTamano() {
-        return tamano;
-    }
+    public Nodo<T> getCabeza() { return cabeza; }
+    public Nodo<T> getFin() { return ultimo; }
+    public void setCabeza(Nodo<T> cabeza) { this.cabeza = cabeza; }
+    public int getTamano() { return tamano; }
 
     public boolean esVacia() {
         return this.cabeza == null;
@@ -45,13 +34,13 @@ public class Lista<T> {
 
     public void agregarInicio(T elemento) {
         Nodo<T> nuevo = new Nodo<>(elemento);
-        if (cabeza == null){
+        if (cabeza == null) {
             ultimo = nuevo;
         } else {
             nuevo.siguiente = cabeza;
             cabeza.anterior = nuevo;
         }
-        cabeza =nuevo;
+        cabeza = nuevo;
         tamano++;
     }
 
@@ -99,7 +88,7 @@ public class Lista<T> {
                     actual = actual.siguiente;
                 }
                 if (actual != null) {
-                    if(actual.siguiente != null) {
+                    if (actual.siguiente != null) {
                         actual.anterior.siguiente = actual.siguiente;
                         actual.siguiente.anterior = actual.anterior;
                     } else {
@@ -137,6 +126,22 @@ public class Lista<T> {
     private void verificarIndice(int indice) {
         if (indice < 0 || indice >= tamano) {
             throw new IndexOutOfBoundsException("Índice inválido: " + indice);
+        }
+    }
+
+    public void Mostrar() {
+        Nodo<T> aux = this.getCabeza();
+        while (aux != null) {
+            System.out.println(aux.getValor().toString());
+            aux = aux.getSiguiente();
+        }
+    }
+
+    public void Mostrardes() {
+        Nodo<T> aux = this.getFin();
+        while (aux != null) {
+            System.out.println(aux.getValor().toString());
+            aux = aux.anterior;
         }
     }
 }
