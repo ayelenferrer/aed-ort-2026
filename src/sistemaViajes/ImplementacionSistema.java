@@ -85,10 +85,20 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok(resultado);
     }
 
-    @Override
-    public Retorno registrarAeropuerto(String codigo, String nombre) {
-        return Retorno.noImplementada();
+@Override
+public Retorno registrarAeropuerto(String codigo, String nombre) {
+    if (codigo == null || codigo.isEmpty() ||
+        nombre == null || nombre.isEmpty()) {
+        return Retorno.error1();
     }
+    for (int i = 0; i < aeropuertos.getTamano(); i++) {
+        if (aeropuertos.obtener(i).getCodigo().equals(codigo)) {
+            return Retorno.error2();
+        }
+    }
+    aeropuertos.agregarFin(new Aeropuerto(codigo, nombre));
+    return Retorno.ok();
+}
 
     @Override
     public Retorno obtenerAeropuerto(String codigo) {
