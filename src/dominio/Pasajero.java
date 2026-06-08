@@ -2,7 +2,7 @@ package dominio;
 
 import sistemaViajes.Categoria;
 
-public class Pasajero {
+public class Pasajero implements Comparable<Pasajero> {
     private String cedula;
     private String nombre;
     private int edad;
@@ -31,8 +31,20 @@ public class Pasajero {
         return categoria;
     }
 
+    public int cedulaNumerica(String cedula) {
+        String cedulaLimpia = cedula.replace(".", "")
+                                    .replace("-", "");
+        int cedulaNumerica = Integer.parseInt(cedulaLimpia);
+        return cedulaNumerica;
+    }
+
     @Override
     public String toString() {
         return cedula + ";" + nombre + ";" + edad + ";" + categoria.getTexto();
+    }
+
+    @Override
+    public int compareTo(Pasajero otro) {
+        return Integer.compare(cedulaNumerica(this.cedula), cedulaNumerica(otro.cedula));
     }
 }

@@ -37,8 +37,8 @@ public class Main {
         p.ver(o.listarPasajerosDescendente().getResultado(), Retorno.Resultado.OK, "Listado: " + o.listarPasajerosDescendente().getValorString());
 
         System.out.println("\n=== 06 - LISTAR PASAJEROS POR CATEGORIA ===");
-        p.ver(o.listarPasajerosPorCategoría(Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "Platino: " + o.listarPasajerosPorCategoría(Categoria.PLATINO).getValorString());
-        p.ver(o.listarPasajerosPorCategoría(Categoria.FRECUENTE).getResultado(), Retorno.Resultado.OK, "Frecuente (vacia): " + o.listarPasajerosPorCategoría(Categoria.FRECUENTE).getValorString());
+        p.ver(o.listarPasajerosPorCategoria(Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "Platino: " + o.listarPasajerosPorCategoria(Categoria.PLATINO).getValorString());
+        p.ver(o.listarPasajerosPorCategoria(Categoria.FRECUENTE).getResultado(), Retorno.Resultado.OK, "Frecuente (vacia): " + o.listarPasajerosPorCategoria(Categoria.FRECUENTE).getValorString());
 
         System.out.println("\n=== 07 - REGISTRAR AEROPUERTO ===");
         p.ver(o.registrarAeropuerto("001", "MVD").getResultado(), Retorno.Resultado.OK, "Se registra aeropuerto 001 MVD");

@@ -12,7 +12,7 @@ public interface Sistema {
 
     Retorno listarPasajerosDescendente();
     
-    Retorno listarPasajerosPorCategoría(Categoria unaCategoria);
+    Retorno listarPasajerosPorCategoria(Categoria unaCategoria);
     
     Retorno registrarAeropuerto(String codigo, String nombre);
     

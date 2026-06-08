@@ -2,7 +2,7 @@ package dominio;
 
 import tads.Cola;
 
-public class Aeropuerto {
+public class Aeropuerto implements Comparable<Aeropuerto>{
     private String codigo;
     private String nombre;
     private Cola<Vuelo> colaVuelos;
@@ -20,5 +20,10 @@ public class Aeropuerto {
     @Override
     public String toString() {
         return codigo + ";" + nombre;
+    }
+
+    @Override
+    public int compareTo(Aeropuerto o) {
+        return 0;
     }
 }
