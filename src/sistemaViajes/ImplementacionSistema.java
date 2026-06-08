@@ -43,8 +43,8 @@ public class ImplementacionSistema implements Sistema {
             }
         }
         Pasajero nuevo = new Pasajero(cedula, nombre, edad, categoria);
-        pasajeros.agregarFin(nuevo);
-        pasajerosPorCategoria[categoria.getIndice()].agregarFin(nuevo);
+        pasajeros.agregarOrdenado(nuevo);
+        pasajerosPorCategoria[categoria.getIndice()].agregarOrdenado(nuevo);
         return Retorno.ok();
     }
 
@@ -65,16 +65,18 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno listarPasajerosAscendente() {
-        return Retorno.noImplementada();
+        pasajeros.Mostrar();
+        return Retorno.ok();
     }
 
     @Override
     public Retorno listarPasajerosDescendente() {
-        return Retorno.noImplementada();
+        pasajeros.Mostrardes();
+        return Retorno.ok();
     }
 
     @Override
-    public Retorno listarPasajerosPorCategoría(Categoria unaCategoria) {
+    public Retorno listarPasajerosPorCategoria(Categoria unaCategoria) {
         String resultado = "";
         Lista<Pasajero> lista = pasajerosPorCategoria[unaCategoria.getIndice()];
         for (int i = 0; i < lista.getTamano(); i++) {
@@ -102,7 +104,15 @@ public Retorno registrarAeropuerto(String codigo, String nombre) {
 
     @Override
     public Retorno obtenerAeropuerto(String codigo) {
-        return Retorno.noImplementada();
+        if (codigo != null){
+            int numero = Integer.parseInt(codigo);
+            aeropuertos.obtener(numero);
+
+            return Retorno.ok("Aeropuerto de codigo" + numero);
+        }
+        else{
+            return Retorno.error1();
+        }
     }
 
     @Override

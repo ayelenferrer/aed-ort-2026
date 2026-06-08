@@ -3,7 +3,7 @@ package dominio;
 import sistemaViajes.Estado;
 import tads.Lista;
 
-public class Vuelo {
+public class Vuelo implements Comparable<Vuelo>{
     private String codigoVuelo;
     private Aeropuerto origen;
     private Aeropuerto destino;
@@ -43,5 +43,10 @@ public class Vuelo {
         return origen.getCodigo() + ":" + destino.getCodigo() + ";" +
                codigoVuelo + ";" + capacidad + ";" + costoEnDolares + ";" +
                estado.getTexto() + ";" + reservas.getTamano() + ";" + confirmados.getTamano();
+    }
+
+    @Override
+    public int compareTo(Vuelo o) {
+        return 0;
     }
 }

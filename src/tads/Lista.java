@@ -1,6 +1,6 @@
 package tads;
 
-public class Lista<T> {
+public class Lista<T extends Comparable<T>> {
     private Nodo<T> cabeza;
     private Nodo<T> ultimo;
     private int tamano;
@@ -11,10 +11,21 @@ public class Lista<T> {
         this.tamano = 0;
     }
 
-    public Nodo<T> getCabeza() { return cabeza; }
-    public Nodo<T> getFin() { return ultimo; }
-    public void setCabeza(Nodo<T> cabeza) { this.cabeza = cabeza; }
-    public int getTamano() { return tamano; }
+    public Nodo<T> getCabeza() {
+        return cabeza;
+    }
+
+    public Nodo<T> getFin() {
+        return ultimo;
+    }
+
+    public void setCabeza(Nodo<T> cabeza) {
+        this.cabeza = cabeza;
+    }
+
+    public int getTamano() {
+        return tamano;
+    }
 
     public boolean esVacia() {
         return this.cabeza == null;
@@ -42,6 +53,34 @@ public class Lista<T> {
         }
         cabeza = nuevo;
         tamano++;
+    }
+
+    public void agregarOrdenado(T elemento) {
+        if (!this.esVacia()) {
+            //si va antes del primero
+            if (elemento.compareTo(cabeza.valor) < 0) {
+                agregarInicio(elemento);
+            }else {
+                //si va despues del ultimo
+                if (elemento.compareTo(ultimo.valor) > 0) {
+                    agregarFin(elemento);
+                }else {
+                    Nodo<T> aux = cabeza;
+                    //agrego en el medio despues del aux
+                    while (aux.siguiente != null && aux.siguiente.valor.compareTo(elemento) < 0) {
+                        aux = aux.siguiente;
+                    }
+                    Nodo<T> nuevo = new Nodo<>(elemento);
+                    nuevo.siguiente = aux.siguiente;
+                    nuevo.anterior = aux;
+                    aux.siguiente.anterior = nuevo;
+                    aux.siguiente = nuevo;
+                    tamano++;
+                }
+            }
+        } else {
+            agregarInicio(elemento);
+        }
     }
 
     public void borrarInicio() {
