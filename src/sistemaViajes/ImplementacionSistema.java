@@ -4,6 +4,7 @@ import dominio.Aeropuerto;
 import dominio.Pasajero;
 import dominio.Vuelo;
 import tads.Lista;
+import tads.Nodo;
 
 public class ImplementacionSistema implements Sistema {
 
@@ -26,12 +27,12 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno registrarPasajero(String cedula, String nombre, int edad, Categoria categoria) {
-        if (cedula == null || cedula.isEmpty() ||
-            nombre == null || nombre.isEmpty() ||
+        if (cedula == null || cedula.trim().isEmpty() ||
+            nombre == null || nombre.trim().isEmpty() ||
             categoria == null) {
             return Retorno.error1();
         }
-        if (!cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
+        if (!cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
             return Retorno.error2();
         }
         if (edad < 0) {
@@ -50,8 +51,8 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno buscarPasajero(String cedula) {
-        if (cedula == null || cedula.isEmpty() ||
-            !cedula.matches("\\d{3}\\.\\d{3}-\\d|\\d\\.\\d{3}\\.\\d{3}-\\d")) {
+        if (cedula == null || cedula.trim().isEmpty() ||
+            !cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
             return Retorno.error1();
         }
         for (int i = 0; i < pasajeros.getTamano(); i++) {
@@ -65,14 +66,26 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno listarPasajerosAscendente() {
-        pasajeros.Mostrar();
-        return Retorno.ok();
+        String resultado = "";
+        for (int i = 0; i < pasajeros.getTamano(); i++) {
+            if (i > 0) resultado += "|";
+            resultado += pasajeros.obtener(i).toString();
+        }
+        return Retorno.ok(resultado);
     }
 
     @Override
     public Retorno listarPasajerosDescendente() {
-        pasajeros.Mostrardes();
-        return Retorno.ok();
+        String resultado = "";
+        Nodo<Pasajero> actual = pasajeros.getFin();
+        boolean primero = true;
+        while (actual != null) {
+            if (!primero) resultado += "|";
+            resultado += actual.getValor().toString();
+            actual = actual.getAnterior();
+            primero = false;
+        }
+        return Retorno.ok(resultado);
     }
 
     @Override
@@ -87,20 +100,20 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok(resultado);
     }
 
-@Override
-public Retorno registrarAeropuerto(String codigo, String nombre) {
-    if (codigo == null || codigo.isEmpty() ||
-        nombre == null || nombre.isEmpty()) {
-        return Retorno.error1();
-    }
-    for (int i = 0; i < aeropuertos.getTamano(); i++) {
-        if (aeropuertos.obtener(i).getCodigo().equals(codigo)) {
-            return Retorno.error2();
+    @Override
+    public Retorno registrarAeropuerto(String codigo, String nombre) {
+        if (codigo == null || codigo.isEmpty() ||
+            nombre == null || nombre.isEmpty()) {
+            return Retorno.error1();
         }
+        for (int i = 0; i < aeropuertos.getTamano(); i++) {
+            if (aeropuertos.obtener(i).getCodigo().equals(codigo)) {
+                return Retorno.error2();
+            }
+        }
+        aeropuertos.agregarFin(new Aeropuerto(codigo, nombre));
+        return Retorno.ok();
     }
-    aeropuertos.agregarFin(new Aeropuerto(codigo, nombre));
-    return Retorno.ok();
-}
 
     @Override
     public Retorno obtenerAeropuerto(String codigo) {
@@ -111,8 +124,16 @@ public Retorno registrarAeropuerto(String codigo, String nombre) {
             return Retorno.ok("Aeropuerto de codigo" + numero + ";" + aeropuerto.getNombre());
         }
         else{
+        if (codigo == null || codigo.isEmpty()) {
             return Retorno.error1();
         }
+        for (int i = 0; i < aeropuertos.getTamano(); i++) {
+            Aeropuerto a = aeropuertos.obtener(i);
+            if (a.getCodigo().equals(codigo)) {
+                return Retorno.ok(a.toString(), a.getColaVuelos().tamaño());
+            }
+        }
+        return Retorno.error2();
     }
 
 
