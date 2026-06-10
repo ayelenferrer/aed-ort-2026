@@ -155,15 +155,15 @@ public class ImplementacionSistema implements Sistema {
         return aeropuertos.obtener(numero);
     }
 
-    public boolean existeVuelo(String codigoVuelo) {
+    public Vuelo buscarVuelo(String codigoVuelo) {
         Nodo<Vuelo> aux = vuelos.getCabeza();
         while (aux != null) {
             if (aux.getValor().getCodigoVuelo().equals(codigoVuelo)) {
-                return true;
+                return aux.getValor();
             }
             aux = aux.getSiguiente();
         }
-        return false;
+        return null;
     }
 
     @Override
@@ -182,7 +182,7 @@ public class ImplementacionSistema implements Sistema {
         if (destino == null) {
             return Retorno.error4();
         }
-        if (existeVuelo(codigoDeVuelo)) {
+        if (buscarVuelo(codigoDeVuelo) != null) {
             return Retorno.error5();
         }
         Vuelo nuevo = new Vuelo(codigoDeVuelo, origen, destino, capacidad, costoEnDolares
@@ -194,14 +194,7 @@ public class ImplementacionSistema implements Sistema {
     @Override
     public Retorno obtenerInformacionDeVuelo(String codigoDeVuelo) {
         if (codigoDeVuelo != null && !codigoDeVuelo.isEmpty()) {
-            Nodo<Vuelo> aux = vuelos.getCabeza();
-            Vuelo vuelo = null;
-            while (aux != null && vuelo == null) {
-                if (aux.getValor().getCodigoVuelo().equals(codigoDeVuelo)) {
-                    vuelo = aux.getValor();
-                }
-                aux = aux.getSiguiente();
-            }
+            Vuelo vuelo = buscarVuelo(codigoDeVuelo);
             if (vuelo != null) {
                 return Retorno.ok(vuelo.getCodigoOrigen() + ";" + vuelo.getCodigoDestino() + ";" + vuelo.getCodigoVuelo() + ";" + vuelo.getCapacidad() + ";" + vuelo.getCostoEnDolares() + ";" + vuelo.getEstado() + ";" + vuelo.getReservas().getTamano() + ";" + vuelo.getConfirmados().getTamano());
             } else {
@@ -214,12 +207,36 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno abrirVuelo(String codigoDeVuelo) {
-        return Retorno.noImplementada();
+        if (!stringValido(codigoDeVuelo)) {
+            return Retorno.error1();
+        }
+        Vuelo vuelo = buscarVuelo(codigoDeVuelo);
+        if(vuelo == null) {
+            return Retorno.error2();
+        }
+        if (vuelo.getEstado() != Estado.PROGRAMADO){
+            return Retorno.error3();
+        }else {
+            vuelo.setEstado(Estado.ABIERTO);
+            return Retorno.ok();
+        }
     }
 
     @Override
     public Retorno cerrarVuelo(String codigoDeVuelo) {
-        return Retorno.noImplementada();
+        if (!stringValido(codigoDeVuelo)) {
+            return Retorno.error1();
+        }
+        Vuelo vuelo = buscarVuelo(codigoDeVuelo);
+        if(vuelo == null) {
+            return Retorno.error2();
+        }
+        if (vuelo.getEstado() != Estado.ABIERTO){
+            return Retorno.error3();
+        }else {
+            vuelo.setEstado(Estado.CERRADO);
+            return Retorno.ok();
+        }
     }
 
     @Override
