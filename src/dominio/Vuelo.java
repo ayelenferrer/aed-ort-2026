@@ -70,7 +70,7 @@ public class Vuelo implements Comparable<Vuelo>{
     }
 
     @Override
-    public int compareTo(Vuelo o) {
-        return 0;
+    public int compareTo(Vuelo otro) {
+        return this.codigoVuelo.compareTo(otro.codigoVuelo);
     }
 }
