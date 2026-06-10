@@ -106,23 +106,74 @@ public Retorno registrarAeropuerto(String codigo, String nombre) {
     public Retorno obtenerAeropuerto(String codigo) {
         if (codigo != null){
             int numero = Integer.parseInt(codigo);
-            aeropuertos.obtener(numero);
+             Aeropuerto aeropuerto = aeropuertos.obtener(numero);
 
-            return Retorno.ok("Aeropuerto de codigo" + numero);
+            return Retorno.ok("Aeropuerto de codigo" + numero + ";" + aeropuerto.getNombre());
         }
         else{
             return Retorno.error1();
         }
     }
 
+
+    public boolean stringValido(String string) {
+        return string != null && !string.isEmpty();
+    }
+
+    public boolean intValido(int numero) {
+        return numero > 0;
+    }
+
+    public Aeropuerto buscarAeropuerto(String codigo) {
+        int numero = Integer.parseInt(codigo);
+        return aeropuertos.obtener(numero);
+    }
+
+    public boolean existeVuelo(String codigoVuelo) {
+        int numero = Integer.parseInt(codigoVuelo);
+        return vuelos.obtener(numero) != null;
+    }
+
     @Override
     public Retorno registrarVuelo(String codigoAeropuertoOrigen, String codigoAeropuertoDestino, String codigoDeVuelo, int capacidad, int costoEnDolares) {
-        return Retorno.noImplementada();
+        if (!existeVuelo(codigoDeVuelo)) {
+            if (stringValido(codigoAeropuertoOrigen) && stringValido(codigoAeropuertoDestino) && stringValido(codigoDeVuelo)) {
+                if (intValido(costoEnDolares) && intValido(capacidad)) {
+                    Aeropuerto origen = buscarAeropuerto(codigoAeropuertoOrigen);
+                    Aeropuerto destino = buscarAeropuerto(codigoAeropuertoDestino);
+                    if (origen != null) {
+                        if (destino != null) {
+                            Vuelo nuevo = new Vuelo(codigoDeVuelo, origen, destino, capacidad, costoEnDolares);
+                            vuelos.agregarFin(nuevo);
+                            return Retorno.ok();
+                        } else {
+                            return Retorno.error4();
+                        }
+                    } else {
+                        return Retorno.error3();
+                    }
+                } else {
+                    return Retorno.error1();
+                }
+            } else {
+                return Retorno.error2();
+            }
+        }else {
+            return Retorno.error5();
+        }
     }
 
     @Override
     public Retorno obtenerInformacionDeVuelo(String codigoDeVuelo) {
-        return Retorno.noImplementada();
+        if (codigoDeVuelo != null){
+            int numero = Integer.parseInt(codigoDeVuelo);
+            Vuelo vuelo = vuelos.obtener(numero);
+
+            return Retorno.ok(vuelo.getCodigoOrigen() + ";" + vuelo.getCodigoDestino() + ";" + vuelo.getCodigoVuelo() + ";" + vuelo.getCapacidad() + ";" + vuelo.getCostoEnDolares() + ";" + vuelo.getEstado() + ";" + vuelo.getReservas().getTamano() + ";" + vuelo.getConfirmados().getTamano());
+        }
+        else{
+            return Retorno.error1();
+        }
     }
 
     @Override

@@ -24,15 +24,39 @@ public class Vuelo implements Comparable<Vuelo>{
         this.confirmados = new Lista<>();
     }
 
-    public String getCodigoVuelo() { return codigoVuelo; }
-    public Aeropuerto getOrigen() { return origen; }
-    public Aeropuerto getDestino() { return destino; }
-    public int getCapacidad() { return capacidad; }
-    public int getCostoEnDolares() { return costoEnDolares; }
-    public Estado getEstado() { return estado; }
-    public void setEstado(Estado estado) { this.estado = estado; }
-    public Lista<Pasajero> getReservas() { return reservas; }
-    public Lista<Pasajero> getConfirmados() { return confirmados; }
+    public String getCodigoVuelo() {
+        return codigoVuelo;
+    }
+    public Aeropuerto getOrigen() {
+        return origen;
+    }
+    public String getCodigoOrigen() {
+        return origen.getCodigo();
+    }
+    public Aeropuerto getDestino() {
+        return destino;
+    }
+    public String getCodigoDestino() {
+        return destino.getCodigo();
+    }
+    public int getCapacidad() {
+        return capacidad;
+    }
+    public int getCostoEnDolares() {
+        return costoEnDolares;
+    }
+    public Estado getEstado() {
+        return estado;
+    }
+    public void setEstado(Estado estado) {
+        this.estado = estado;
+    }
+    public Lista<Pasajero> getReservas() {
+        return reservas;
+    }
+    public Lista<Pasajero> getConfirmados() {
+        return confirmados;
+    }
 
     public int getLimiteOverbooking() {
         return (int) Math.ceil(capacidad * 1.1);
