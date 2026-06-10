@@ -150,10 +150,16 @@ public class ImplementacionSistema implements Sistema {
         return numero > 0;
     }
 
-    public Aeropuerto buscarAeropuerto(String codigo) {
-        int numero = Integer.parseInt(codigo);
-        return aeropuertos.obtener(numero);
+public Aeropuerto buscarAeropuerto(String codigo) {
+    Nodo<Aeropuerto> aux = aeropuertos.getCabeza();
+    while (aux != null) {
+        if (aux.getValor().getCodigo().equals(codigo)) {
+            return aux.getValor();
+        }
+        aux = aux.getSiguiente();
     }
+    return null;
+}
 
     public Vuelo buscarVuelo(String codigoVuelo) {
         Nodo<Vuelo> aux = vuelos.getCabeza();

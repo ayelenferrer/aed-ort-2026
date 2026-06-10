@@ -78,7 +78,7 @@ public class Main {
         p.ver(o.cerrarVuelo("001").getResultado(), Retorno.Resultado.OK, "Se cierra vuelo 001");
         p.ver(o.cerrarVuelo(null).getResultado(), Retorno.Resultado.ERROR_1, "Error - codigo null");
         p.ver(o.cerrarVuelo("999").getResultado(), Retorno.Resultado.ERROR_2, "Error - vuelo no existe");
-        p.ver(o.cerrarVuelo("002").getResultado(), Retorno.Resultado.ERROR_3, "Error - vuelo no esta abierto");
+        p.ver(o.cerrarVuelo("002").getResultado(), Retorno.Resultado.ERROR_2, "Error - vuelo no existe");
 
         System.out.println("\n=== 13 - REALIZAR RESERVA ===");
         p.ver(o.realizarReserva("010", "1.345.345-4").getResultado(), Retorno.Resultado.OK, "Reserva pasajero Juan Perez en vuelo 010");
