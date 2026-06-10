@@ -28,8 +28,8 @@ public class ImplementacionSistema implements Sistema {
     @Override
     public Retorno registrarPasajero(String cedula, String nombre, int edad, Categoria categoria) {
         if (cedula == null || cedula.trim().isEmpty() ||
-            nombre == null || nombre.trim().isEmpty() ||
-            categoria == null) {
+                nombre == null || nombre.trim().isEmpty() ||
+                categoria == null) {
             return Retorno.error1();
         }
         if (!cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
@@ -38,10 +38,12 @@ public class ImplementacionSistema implements Sistema {
         if (edad < 0) {
             return Retorno.error3();
         }
-        for (int i = 0; i < pasajeros.getTamano(); i++) {
-            if (pasajeros.obtener(i).getCedula().equals(cedula)) {
+        Nodo<Pasajero> aux = pasajeros.getCabeza();
+        while (aux != null && aux.getValor().getCedula().compareTo(cedula) <= 0) {
+            if (aux.getValor().getCedula().equals(cedula)) {
                 return Retorno.error4();
             }
+            aux = aux.getSiguiente();
         }
         Pasajero nuevo = new Pasajero(cedula, nombre, edad, categoria);
         pasajeros.agregarOrdenado(nuevo);
@@ -51,15 +53,16 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno buscarPasajero(String cedula) {
-        if (cedula == null || cedula.trim().isEmpty() ||
-            !cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
+        if (cedula == null || cedula.trim().isEmpty() || !cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
             return Retorno.error1();
         }
-        for (int i = 0; i < pasajeros.getTamano(); i++) {
-            Pasajero p = pasajeros.obtener(i);
+        Nodo<Pasajero> aux = pasajeros.getCabeza();
+        while (aux != null) {
+            Pasajero p = aux.getValor();
             if (p.getCedula().equals(cedula)) {
                 return Retorno.ok(p.toString());
             }
+            aux = aux.getSiguiente();
         }
         return Retorno.error2();
     }
@@ -103,13 +106,15 @@ public class ImplementacionSistema implements Sistema {
     @Override
     public Retorno registrarAeropuerto(String codigo, String nombre) {
         if (codigo == null || codigo.isEmpty() ||
-            nombre == null || nombre.isEmpty()) {
+                nombre == null || nombre.isEmpty()) {
             return Retorno.error1();
         }
-        for (int i = 0; i < aeropuertos.getTamano(); i++) {
-            if (aeropuertos.obtener(i).getCodigo().equals(codigo)) {
+        Nodo<Aeropuerto> aux = aeropuertos.getCabeza();
+        while (aux != null) {
+            if (aux.getValor().getCodigo().equals(codigo)) {
                 return Retorno.error2();
             }
+            aux = aux.getSiguiente();
         }
         aeropuertos.agregarFin(new Aeropuerto(codigo, nombre));
         return Retorno.ok();
@@ -117,23 +122,23 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno obtenerAeropuerto(String codigo) {
-        if (codigo != null){
-            int numero = Integer.parseInt(codigo);
-             Aeropuerto aeropuerto = aeropuertos.obtener(numero);
-
-            return Retorno.ok("Aeropuerto de codigo" + numero + ";" + aeropuerto.getNombre());
-        }
-        else{
-        if (codigo == null || codigo.isEmpty()) {
+        if (codigo != null && !codigo.isEmpty()) {
+            Nodo<Aeropuerto> aux = aeropuertos.getCabeza();
+            Aeropuerto aeropuerto = null;
+            while (aux != null && aeropuerto == null) {
+                if(aux.getValor().getCodigo().equals(codigo)) {
+                    aeropuerto = aux.getValor();
+                }
+                aux = aux.getSiguiente();
+            }
+            if (aeropuerto != null) {
+                return Retorno.ok(codigo + ";" + aeropuerto.getNombre());
+            }else {
+                return Retorno.error2();
+            }
+        }else {
             return Retorno.error1();
         }
-        for (int i = 0; i < aeropuertos.getTamano(); i++) {
-            Aeropuerto a = aeropuertos.obtener(i);
-            if (a.getCodigo().equals(codigo)) {
-                return Retorno.ok(a.toString(), a.getColaVuelos().tamaño());
-            }
-        }
-        return Retorno.error2();
     }
 
 
@@ -151,48 +156,58 @@ public class ImplementacionSistema implements Sistema {
     }
 
     public boolean existeVuelo(String codigoVuelo) {
-        int numero = Integer.parseInt(codigoVuelo);
-        return vuelos.obtener(numero) != null;
+        Nodo<Vuelo> aux = vuelos.getCabeza();
+        while (aux != null) {
+            if (aux.getValor().getCodigoVuelo().equals(codigoVuelo)) {
+                return true;
+            }
+            aux = aux.getSiguiente();
+        }
+        return false;
     }
 
     @Override
     public Retorno registrarVuelo(String codigoAeropuertoOrigen, String codigoAeropuertoDestino, String codigoDeVuelo, int capacidad, int costoEnDolares) {
-        if (!existeVuelo(codigoDeVuelo)) {
-            if (stringValido(codigoAeropuertoOrigen) && stringValido(codigoAeropuertoDestino) && stringValido(codigoDeVuelo)) {
-                if (intValido(costoEnDolares) && intValido(capacidad)) {
-                    Aeropuerto origen = buscarAeropuerto(codigoAeropuertoOrigen);
-                    Aeropuerto destino = buscarAeropuerto(codigoAeropuertoDestino);
-                    if (origen != null) {
-                        if (destino != null) {
-                            Vuelo nuevo = new Vuelo(codigoDeVuelo, origen, destino, capacidad, costoEnDolares);
-                            vuelos.agregarFin(nuevo);
-                            return Retorno.ok();
-                        } else {
-                            return Retorno.error4();
-                        }
-                    } else {
-                        return Retorno.error3();
-                    }
-                } else {
-                    return Retorno.error1();
-                }
-            } else {
-                return Retorno.error2();
-            }
-        }else {
+        if (!intValido(capacidad) || !intValido(costoEnDolares)) {
+            return Retorno.error1();
+        }
+        if (!stringValido(codigoAeropuertoOrigen) || !stringValido(codigoAeropuertoDestino) || !stringValido(codigoDeVuelo)) {
+            return Retorno.error2();
+        }
+        Aeropuerto origen = buscarAeropuerto(codigoAeropuertoOrigen);
+        if (origen == null) {
+            return Retorno.error3();
+        }
+        Aeropuerto destino = buscarAeropuerto(codigoAeropuertoDestino);
+        if (destino == null) {
+            return Retorno.error4();
+        }
+        if (existeVuelo(codigoDeVuelo)) {
             return Retorno.error5();
         }
+        Vuelo nuevo = new Vuelo(codigoDeVuelo, origen, destino, capacidad, costoEnDolares
+        );
+        vuelos.agregarFin(nuevo);
+        return Retorno.ok();
     }
 
     @Override
     public Retorno obtenerInformacionDeVuelo(String codigoDeVuelo) {
-        if (codigoDeVuelo != null){
-            int numero = Integer.parseInt(codigoDeVuelo);
-            Vuelo vuelo = vuelos.obtener(numero);
-
-            return Retorno.ok(vuelo.getCodigoOrigen() + ";" + vuelo.getCodigoDestino() + ";" + vuelo.getCodigoVuelo() + ";" + vuelo.getCapacidad() + ";" + vuelo.getCostoEnDolares() + ";" + vuelo.getEstado() + ";" + vuelo.getReservas().getTamano() + ";" + vuelo.getConfirmados().getTamano());
-        }
-        else{
+        if (codigoDeVuelo != null && !codigoDeVuelo.isEmpty()) {
+            Nodo<Vuelo> aux = vuelos.getCabeza();
+            Vuelo vuelo = null;
+            while (aux != null && vuelo == null) {
+                if (aux.getValor().getCodigoVuelo().equals(codigoDeVuelo)) {
+                    vuelo = aux.getValor();
+                }
+                aux = aux.getSiguiente();
+            }
+            if (vuelo != null) {
+                return Retorno.ok(vuelo.getCodigoOrigen() + ";" + vuelo.getCodigoDestino() + ";" + vuelo.getCodigoVuelo() + ";" + vuelo.getCapacidad() + ";" + vuelo.getCostoEnDolares() + ";" + vuelo.getEstado() + ";" + vuelo.getReservas().getTamano() + ";" + vuelo.getConfirmados().getTamano());
+            } else {
+                return Retorno.error2();
+            }
+        } else {
             return Retorno.error1();
         }
     }
