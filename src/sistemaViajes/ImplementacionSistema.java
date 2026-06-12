@@ -354,10 +354,22 @@ public Retorno realizarCheckIn(String codigoDeVuelo, String cedula) {
     return Retorno.ok();
 }
 
-    @Override
-    public Retorno embarqueYDespegueDeVuelo(String codigoAeropuerto) {
-        return Retorno.noImplementada();
+@Override
+public Retorno embarqueYDespegueDeVuelo(String codigoAeropuerto) {
+    if (!stringValido(codigoAeropuerto)) {
+        return Retorno.error1();
     }
+    Aeropuerto aeropuerto = buscarAeropuerto(codigoAeropuerto);
+    if (aeropuerto == null) {
+        return Retorno.error2();
+    }
+    if (aeropuerto.getColaVuelos().estaVacia()) {
+        return Retorno.error3();
+    }
+    Vuelo vuelo = aeropuerto.getColaVuelos().desencolar();
+    vuelo.setEstado(Estado.FINALIZADO);
+    return Retorno.ok(vuelo.getCodigoVuelo(), aeropuerto.getColaVuelos().tamaño());
+}
 
     @Override
     public Retorno consultaDisponibilidad(int[][] matriz, int cantidad, Clase unaClase) {
