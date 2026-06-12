@@ -322,10 +322,37 @@ public class ImplementacionSistema implements Sistema {
         return Retorno.ok();
     }
 
-    @Override
-    public Retorno realizarCheckIn(String codigoDeVuelo, String cedula) {
-        return Retorno.noImplementada();
+@Override
+public Retorno realizarCheckIn(String codigoDeVuelo, String cedula) {
+    if (!stringValido(codigoDeVuelo) || !stringValido(cedula)) {
+        return Retorno.error1();
     }
+    if (!cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
+        return Retorno.error2();
+    }
+    Vuelo vuelo = buscarVuelo(codigoDeVuelo);
+    if (vuelo == null) {
+        return Retorno.error3();
+    }
+    Pasajero pasajero = obtenerPasajero(cedula);
+    if (pasajero == null) {
+        return Retorno.error4();
+    }
+    if (vuelo.getEstado() != Estado.ABIERTO) {
+        return Retorno.error5();
+    }
+    if (!tieneReserva(cedula, vuelo)) {
+        return Retorno.error6();
+    }
+    if (hizoCheckin(cedula, vuelo)) {
+        return Retorno.error7();
+    }
+    if (vuelo.getConfirmados().getTamano() >= vuelo.getCapacidad()) {
+        return Retorno.error8();
+    }
+    vuelo.getConfirmados().agregarOrdenado(pasajero);
+    return Retorno.ok();
+}
 
     @Override
     public Retorno embarqueYDespegueDeVuelo(String codigoAeropuerto) {
