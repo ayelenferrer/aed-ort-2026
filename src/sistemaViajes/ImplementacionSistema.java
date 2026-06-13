@@ -373,6 +373,38 @@ public Retorno embarqueYDespegueDeVuelo(String codigoAeropuerto) {
 
     @Override
     public Retorno consultaDisponibilidad(int[][] matriz, int cantidad, Clase unaClase) {
-        return Retorno.noImplementada();
+        if (cantidad <= 0) {
+            return Retorno.error1();
+        }
+        int cantidadOpciones = 0;
+        String resultado = "";
+        int filas = matriz.length;
+        int columnas = matriz[0].length;
+        for (int col = 0; col < columnas; col++) {
+            for (int fila = 0; fila <= filas - cantidad; fila++) {
+                boolean disponible = true;
+                for (int i = 0; i < cantidad; i++) {
+                    if (matriz[fila + i][col] == 1) {
+                        disponible = false;
+                    }
+                }
+                if (disponible) {
+                    String opcion = "";
+                    for (int i = 0; i < cantidad; i++) {
+                        if (i > 0) {
+                            opcion += "-";
+                        }
+                        char letra = (char) ('A' + fila + i);
+                        opcion += letra + "" + (col + 1);
+                    }
+                    if (!resultado.isEmpty()) {
+                        resultado += "|";
+                    }
+                    resultado += opcion;
+                    cantidadOpciones++;
+                }
+            }
+        }
+        return Retorno.ok(resultado, cantidadOpciones);
     }
 }
