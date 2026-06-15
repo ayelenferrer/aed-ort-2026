@@ -14,6 +14,12 @@ public class ImplementacionSistema implements Sistema {
     private Lista<Aeropuerto> aeropuertos;
     private Lista<Vuelo> vuelos;
 
+ /*
+ * Obligatorio - Sistema de Viajes
+ * Estudiante 1: Ayelén Ferrer - 297055
+ * Estudiante 2: Valentina Mazzulla -  numero de estudiante
+ */
+    
     @Override
     public Retorno inicializarSistema() {
         pasajeros = new Lista<>();
