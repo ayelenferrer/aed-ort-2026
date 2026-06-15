@@ -113,7 +113,7 @@ public class Main {
         p.imprimirResumen();
     }
 
-    // ============================================================
+   // ============================================================
     // JUEGO DE PRUEBA DEL PROFESOR
     // ============================================================
     public static void juegodeprueba3(ImplementacionSistema o, Prueba p) {
@@ -121,7 +121,7 @@ public class Main {
         System.out.println("\n=== 02 - REGISTRAR PASAJERO ===");
         p.ver(o.registrarPasajero("1.345.345-4", "Juan Perez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Juan Perez");
         p.ver(o.registrarPasajero("1.345.345-1", "Ana Gomez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Ana Gomez");
-        p.ver(o.registrarPasajero("1.345.345-2", "Pedro Picapiedra", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Pedro Picapiedra");
+        p.ver(o.registrarPasajero("1.345.345-2", "Pedro Picapiedra", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Pedro picapiedra");
         p.ver(o.registrarPasajero("1.345.345-3", "Pablo Marmol", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Pablo Marmol");
         p.ver(o.registrarPasajero("1.345.345-5", "Dino Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Dino Gonzalez");
         p.ver(o.registrarPasajero("1.345.345-6", "Carlos Gomez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Carlos Gomez");
@@ -130,9 +130,9 @@ public class Main {
         p.ver(o.registrarPasajero("4.123.456-7", "Bebe Gomez", 0, Categoria.ESTANDAR).getResultado(), Retorno.Resultado.OK, "2. Se registro pasajero Bebe Gomez con edad 0");
         p.ver(o.registrarPasajero("1.345.345-4", "Juan Perez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_4, "2. Ya existe pasajero Juan Perez");
         p.ver(o.registrarPasajero("2.234.567-0", null, 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Error: Nombre nulo");
-        p.ver(o.registrarPasajero("2.234.567-0", "", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Error: Nombre vacio");
+        p.ver(o.registrarPasajero("2.234.567-0", "", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Error: Nombre vacío");
         p.ver(o.registrarPasajero("2.234.567-0", "   ", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Error: Nombre con solo espacios");
-        p.ver(o.registrarPasajero("2.234.567-0", "Luis", 20, null).getResultado(), Retorno.Resultado.ERROR_1, "2. Error: Categoria nula");
+        p.ver(o.registrarPasajero("2.234.567-0", "Luis", 20, null).getResultado(), Retorno.Resultado.ERROR_1, "2. Error: Categoría nula");
         p.ver(o.registrarPasajero("3.345.345-4", "Guille", -1, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_3, "2. Edad incorrecta (-1)");
         p.ver(o.registrarPasajero("3.345.345-4", "Guille", -23, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_3, "2. Edad incorrecta (-23)");
         p.ver(o.registrarPasajero("1234567", "Pedro Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_2, "2. Cedula sin puntos ni guion");
@@ -140,14 +140,14 @@ public class Main {
         p.ver(o.registrarPasajero("1.345.3454", "Pedro Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_2, "2. Cedula falta el guion");
         p.ver(o.registrarPasajero("1.345.345-A", "Pedro Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_2, "2. Cedula con digito verificador letra");
         p.ver(o.registrarPasajero(null, "Pedro Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Cedula nula");
-        p.ver(o.registrarPasajero("", "Pedro Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Cedula vacia");
+        p.ver(o.registrarPasajero("", "Pedro Gonzalez", 20, Categoria.PLATINO).getResultado(), Retorno.Resultado.ERROR_1, "2. Cedula vacía");
 
         System.out.println("\n=== 03 - BUSCAR PASAJERO ===");
         p.ver(o.buscarPasajero("1.345.345-4").getResultado(), Retorno.Resultado.OK, "3. Pasajero valido " + o.buscarPasajero("1.345.345-4").getValorString());
         p.ver(o.buscarPasajero("4.123.456-7").getResultado(), Retorno.Resultado.OK, "3. Pasajero de edad limite encontrado");
         p.ver(o.buscarPasajero("1345345-4").getResultado(), Retorno.Resultado.ERROR_1, "3. Cedula sin formato valido");
         p.ver(o.buscarPasajero(null).getResultado(), Retorno.Resultado.ERROR_1, "3. Cedula nula");
-        p.ver(o.buscarPasajero("").getResultado(), Retorno.Resultado.ERROR_1, "3. Cedula vacia");
+        p.ver(o.buscarPasajero("").getResultado(), Retorno.Resultado.ERROR_1, "3. Cedula vacía");
         p.ver(o.buscarPasajero("9.999.999-9").getResultado(), Retorno.Resultado.ERROR_2, "3. Pasajero no registrado");
 
         System.out.println("\n=== 04 - LISTAR PASAJEROS ASCENDENTE ===");
@@ -168,13 +168,13 @@ public class Main {
         p.ver(o.registrarAeropuerto("003", "BUE").getResultado(), Retorno.Resultado.OK, "7. Se registra aeropuerto 003 BUE");
         p.ver(o.registrarAeropuerto("004", null).getResultado(), Retorno.Resultado.ERROR_1, "7. Nombre null");
         p.ver(o.registrarAeropuerto(null, "EZE").getResultado(), Retorno.Resultado.ERROR_1, "7. Codigo null");
-        p.ver(o.registrarAeropuerto("", "EZE").getResultado(), Retorno.Resultado.ERROR_1, "7. Codigo vacio");
+        p.ver(o.registrarAeropuerto("", "EZE").getResultado(), Retorno.Resultado.ERROR_1, "7. Codigo vacío");
         p.ver(o.registrarAeropuerto("001", "MVD").getResultado(), Retorno.Resultado.ERROR_2, "7. Aeropuerto 001 ya existe");
 
         System.out.println("\n=== 08 - OBTENER AEROPUERTO ===");
         p.ver(o.obtenerAeropuerto("001").getResultado(), Retorno.Resultado.OK, "8. Aeropuerto encontrado: " + o.obtenerAeropuerto("001").getValorString());
         p.ver(o.obtenerAeropuerto(null).getResultado(), Retorno.Resultado.ERROR_1, "8. Codigo null");
-        p.ver(o.obtenerAeropuerto("").getResultado(), Retorno.Resultado.ERROR_1, "8. Codigo vacio");
+        p.ver(o.obtenerAeropuerto("").getResultado(), Retorno.Resultado.ERROR_1, "8. Codigo vacío");
         p.ver(o.obtenerAeropuerto("999").getResultado(), Retorno.Resultado.ERROR_2, "8. Aeropuerto no existe");
 
         System.out.println("\n=== 09 - REGISTRAR VUELO ===");
@@ -184,7 +184,7 @@ public class Main {
         p.ver(o.registrarVuelo("001", "002", "V002", -1, 1000).getResultado(), Retorno.Resultado.ERROR_1, "9. Cupo negativo");
         p.ver(o.registrarVuelo("001", "002", "V002", 5, -500).getResultado(), Retorno.Resultado.ERROR_1, "9. Costo negativo");
         p.ver(o.registrarVuelo("001", "002", null, 5, 1000).getResultado(), Retorno.Resultado.ERROR_2, "9. Codigo null");
-        p.ver(o.registrarVuelo("001", "002", "", 5, 1000).getResultado(), Retorno.Resultado.ERROR_2, "9. Codigo vacio");
+        p.ver(o.registrarVuelo("001", "002", "", 5, 1000).getResultado(), Retorno.Resultado.ERROR_2, "9. Codigo vacío");
         p.ver(o.registrarVuelo("999", "002", "V005", 5, 1000).getResultado(), Retorno.Resultado.ERROR_3, "9. Aeropuerto origen no existe");
         p.ver(o.registrarVuelo("001", "999", "V006", 5, 1000).getResultado(), Retorno.Resultado.ERROR_4, "9. Aeropuerto destino no existe");
         p.ver(o.registrarVuelo("001", "002", "V001", 5, 1000).getResultado(), Retorno.Resultado.ERROR_5, "9. Vuelo V001 ya existe");
@@ -192,21 +192,21 @@ public class Main {
         System.out.println("\n=== 10 - OBTENER INFORMACION DE VUELO ===");
         p.ver(o.obtenerInformacionDeVuelo("V001").getResultado(), Retorno.Resultado.OK, "10. Datos de V001: " + o.obtenerInformacionDeVuelo("V001").getValorString());
         p.ver(o.obtenerInformacionDeVuelo(null).getResultado(), Retorno.Resultado.ERROR_1, "10. Codigo null");
-        p.ver(o.obtenerInformacionDeVuelo("").getResultado(), Retorno.Resultado.ERROR_1, "10. Codigo vacio");
+        p.ver(o.obtenerInformacionDeVuelo("").getResultado(), Retorno.Resultado.ERROR_1, "10. Codigo vacío");
         p.ver(o.obtenerInformacionDeVuelo("V999").getResultado(), Retorno.Resultado.ERROR_2, "10. Vuelo no existe");
 
         System.out.println("\n=== 11 - ABRIR VUELO ===");
         p.ver(o.abrirVuelo("V001").getResultado(), Retorno.Resultado.OK, "11. Se abre vuelo V001");
         p.ver(o.abrirVuelo("V010").getResultado(), Retorno.Resultado.OK, "11. Se abre vuelo V010");
         p.ver(o.abrirVuelo(null).getResultado(), Retorno.Resultado.ERROR_1, "11. Parametro null");
-        p.ver(o.abrirVuelo("").getResultado(), Retorno.Resultado.ERROR_1, "11. Parametro vacio");
+        p.ver(o.abrirVuelo("").getResultado(), Retorno.Resultado.ERROR_1, "11. Parametro vacío");
         p.ver(o.abrirVuelo("V999").getResultado(), Retorno.Resultado.ERROR_2, "11. Vuelo V999 no existe");
         p.ver(o.abrirVuelo("V001").getResultado(), Retorno.Resultado.ERROR_3, "11. Vuelo V001 ya esta abierto");
 
         System.out.println("\n=== 12 - CERRAR VUELO ===");
         p.ver(o.cerrarVuelo("V001").getResultado(), Retorno.Resultado.OK, "12. Se cierra vuelo V001");
         p.ver(o.cerrarVuelo(null).getResultado(), Retorno.Resultado.ERROR_1, "12. Parametro null");
-        p.ver(o.cerrarVuelo("").getResultado(), Retorno.Resultado.ERROR_1, "12. Parametro vacio");
+        p.ver(o.cerrarVuelo("").getResultado(), Retorno.Resultado.ERROR_1, "12. Parametro vacío");
         p.ver(o.cerrarVuelo("V999").getResultado(), Retorno.Resultado.ERROR_2, "12. Vuelo V999 no existe");
         p.ver(o.cerrarVuelo("V011").getResultado(), Retorno.Resultado.ERROR_3, "12. V011 nunca fue abierto");
         p.ver(o.cerrarVuelo("V001").getResultado(), Retorno.Resultado.ERROR_3, "12. V001 ya fue cerrado");
@@ -218,7 +218,7 @@ public class Main {
         p.ver(o.realizarReserva("V010", "1.345.345-3").getResultado(), Retorno.Resultado.OK, "13. Reserva 4/5 Pablo Marmol");
         p.ver(o.realizarReserva("V010", "1.345.345-5").getResultado(), Retorno.Resultado.OK, "13. Reserva 5/5 Dino Gonzalez");
         p.ver(o.realizarReserva(null, "1.345.345-4").getResultado(), Retorno.Resultado.ERROR_1, "13. Vuelo null");
-        p.ver(o.realizarReserva("", "1.345.345-4").getResultado(), Retorno.Resultado.ERROR_1, "13. Vuelo vacio");
+        p.ver(o.realizarReserva("", "1.345.345-4").getResultado(), Retorno.Resultado.ERROR_1, "13. Vuelo vacío");
         p.ver(o.realizarReserva("V010", "1345345-4").getResultado(), Retorno.Resultado.ERROR_2, "13. Cedula sin formato");
         p.ver(o.realizarReserva("V010", null).getResultado(), Retorno.Resultado.ERROR_1, "13. Cedula null");
         p.ver(o.realizarReserva("V999", "1.345.345-4").getResultado(), Retorno.Resultado.ERROR_3, "13. Vuelo no existe");
@@ -236,7 +236,7 @@ public class Main {
         p.ver(o.realizarCheckIn("V010", "1.345.345-3").getResultado(), Retorno.Resultado.OK, "14. Check-in Pablo Marmol");
         p.ver(o.realizarCheckIn("V010", "1.345.345-5").getResultado(), Retorno.Resultado.OK, "14. Check-in Dino Gonzalez");
         p.ver(o.realizarCheckIn(null, "1.345.345-1").getResultado(), Retorno.Resultado.ERROR_1, "14. Vuelo null");
-        p.ver(o.realizarCheckIn("", "1.345.345-1").getResultado(), Retorno.Resultado.ERROR_1, "14. Vuelo vacio");
+        p.ver(o.realizarCheckIn("", "1.345.345-1").getResultado(), Retorno.Resultado.ERROR_1, "14. Vuelo vacío");
         p.ver(o.realizarCheckIn("V010", "1345345-6").getResultado(), Retorno.Resultado.ERROR_2, "14. Cedula sin formato");
         p.ver(o.realizarCheckIn("V010", null).getResultado(), Retorno.Resultado.ERROR_1, "14. Cedula null");
         p.ver(o.realizarCheckIn("V999", "1.345.345-6").getResultado(), Retorno.Resultado.ERROR_3, "14. Vuelo no existe");
