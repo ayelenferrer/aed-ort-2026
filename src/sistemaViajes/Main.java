@@ -6,7 +6,7 @@ public class Main {
         ImplementacionSistema o = new ImplementacionSistema();
         o.inicializarSistema();
         Prueba p = new Prueba();
-        juegodepruebagerman(o, p);
+        juegodeprueba1(o, p);
     }
 
 public static void juegodeprueba1(ImplementacionSistema o, Prueba p) {
@@ -685,4 +685,5 @@ public static void juegodeprueba1(ImplementacionSistema o, Prueba p) {
         
         p.imprimirResultadosPrueba();
     }
+
 }
