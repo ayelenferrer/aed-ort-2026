@@ -14,12 +14,12 @@ public class ImplementacionSistema implements Sistema {
     private Lista<Aeropuerto> aeropuertos;
     private Lista<Vuelo> vuelos;
 
- /*
+/*
  * Obligatorio - Sistema de Viajes
  * Estudiante 1: Ayelén Ferrer - 297055
- * Estudiante 2: Valentina Mazzulla -  numero de estudiante
+ * Estudiante 2: Valentina Mazzulla - 351576
  */
-    
+
     @Override
     public Retorno inicializarSistema() {
         pasajeros = new Lista<>();
@@ -39,6 +39,7 @@ public class ImplementacionSistema implements Sistema {
                 categoria == null) {
             return Retorno.error1();
         }
+        //Expresión regular para validar el formato de la cédula
         if (!cedula.matches("[1-9]\\d{2}\\.\\d{3}-\\d|[1-9]\\.\\d{3}\\.\\d{3}-\\d")) {
             return Retorno.error2();
         }
@@ -71,6 +72,7 @@ public class ImplementacionSistema implements Sistema {
             }
             aux = aux.getSiguiente();
         }
+        //retorna error2 porque sale del while lo que significa que nunca encontró el pasajero (no retornó)
         return Retorno.error2();
     }
 
@@ -88,6 +90,7 @@ public class ImplementacionSistema implements Sistema {
     public Retorno listarPasajerosDescendente() {
         String resultado = "";
         Nodo<Pasajero> actual = pasajeros.getFin();
+        //Defino variable primero para no mostrar el | en el primero
         boolean primero = true;
         while (actual != null) {
             if (!primero) resultado += "|";
@@ -112,8 +115,7 @@ public class ImplementacionSistema implements Sistema {
 
     @Override
     public Retorno registrarAeropuerto(String codigo, String nombre) {
-        if (codigo == null || codigo.isEmpty() ||
-                nombre == null || nombre.isEmpty()) {
+        if (!stringValido(codigo) || !stringValido(nombre)) {
             return Retorno.error1();
         }
         Nodo<Aeropuerto> aux = aeropuertos.getCabeza();
@@ -148,9 +150,9 @@ public class ImplementacionSistema implements Sistema {
     }
 
     public boolean stringValido(String string) {
-        return string != null && !string.isEmpty();
+        return string != null && !string.trim().isEmpty();
     }
-
+    
     public boolean intValido(int numero) {
         return numero > 0;
     }
@@ -241,13 +243,16 @@ public class ImplementacionSistema implements Sistema {
             return Retorno.error3();
         }
         vuelo.setEstado(Estado.CERRADO);
+         // Encolo el vuelo en la cola de vuelos del aeropuerto origen
         vuelo.getOrigen().getColaVuelos().encolar(vuelo);
+         // Armo el listado de pasajeros que hicieron check-in separados por |
         Lista<Pasajero> confirmados = vuelo.getConfirmados();
         String listadoConfirmados = "";
         for (int i = 0; i < confirmados.getTamano(); i++) {
             if (i > 0) listadoConfirmados += "|";
             listadoConfirmados += confirmados.obtener(i).toString();
         }
+        // Calculo cuántos tenían reserva pero no hicieron check-in
         int sinCheckin = vuelo.getReservas().getTamano() - confirmados.getTamano();
         return Retorno.ok(listadoConfirmados, sinCheckin);
     }
@@ -275,7 +280,7 @@ public class ImplementacionSistema implements Sistema {
         }
         return false;
     }
-
+  // El overbooking permite 10% más de reservas que la capacidad
     public boolean limiteAlcanzado(Vuelo vuelo) {
         int limiteReservas = (int) Math.ceil(vuelo.getCapacidad() * 1.10);
         return vuelo.getReservas().getTamano() >= limiteReservas;
@@ -314,6 +319,7 @@ public class ImplementacionSistema implements Sistema {
         if (tieneReserva(cedula, vuelo) || hizoCheckin(cedula, vuelo)) {
             return Retorno.error6();
         }
+        // No puede reservar si se superó el límite de overbooking
         if (limiteAlcanzado(vuelo)) {
             return Retorno.error7();
         }
@@ -346,6 +352,7 @@ public class ImplementacionSistema implements Sistema {
         if (hizoCheckin(cedula, vuelo)) {
             return Retorno.error7();
         }
+         // No puede hacer check-in si ya se alcanzó la capacidad real del vuelo
         Lista<Pasajero> confirmados = vuelo.getConfirmados();
         if (confirmados.getTamano() >= vuelo.getCapacidad()) {
             return Retorno.error8();
@@ -373,35 +380,56 @@ public class ImplementacionSistema implements Sistema {
     }
 
     @Override
-    public Retorno consultaDisponibilidad(int[][] matriz, int cantidad, Clase unaClase) {
-        if (cantidad <= 0) {
-            return Retorno.error1();
-        }
-        int cantidadOpciones = 0;
-        String resultado = "";
-        int filas = matriz.length;
-        int columnas = matriz[0].length;
-        for (int col = 0; col < columnas; col++) {
-            for (int fila = 0; fila <= filas - cantidad; fila++) {
-                boolean disponible = true;
-                for (int i = 0; i < cantidad; i++) {
-                    if (matriz[fila + i][col] == 1) {
-                        disponible = false;
-                    }
-                }
-                if (disponible) {
-                    String opcion = "";
-                    for (int i = 0; i < cantidad; i++) {
-                        if (i > 0) opcion += "-";
-                        char letra = (char) ('A' + fila + i);
-                        opcion += letra + "" + (col + 1);
-                    }
-                    if (!resultado.isEmpty()) resultado += "|";
-                    resultado += opcion;
-                    cantidadOpciones++;
-                }
+public Retorno consultaDisponibilidad(int[][] matriz, int cantidad, Clase unaClase) {
+    if (cantidad <= 0) {
+        return Retorno.error1();
+    }
+
+    // Definir rango de columnas según la clase
+    // PRIMERA: cols 1-3 (índices 0-2) | EJECUTIVA: cols 4-7 (índices 3-6) | TURISTA: cols 8-26 (índices 7+)
+    int colInicio, colFin;
+    if (unaClase == Clase.PRIMERA) {
+        colInicio = 0; colFin = 2;
+    } else if (unaClase == Clase.EJECUTIVA) {
+        colInicio = 3; colFin = 6;
+    } else {
+        colInicio = 7; colFin = matriz[0].length - 1;
+    }
+
+    // Si la clase pedida empieza más allá de las columnas que tiene esta matriz, no hay nada que buscar
+    if (colInicio >= matriz[0].length) {
+        return Retorno.ok("", 0);
+    }
+    // Si colFin supera las columnas reales de la matriz, lo ajusto para no salirme de rango
+    colFin = Math.min(colFin, matriz[0].length - 1);
+
+    String resultado = "";
+    int cantidadOpciones = 0;
+    int filas = matriz.length;
+
+    for (int col = colInicio; col <= colFin; col++) {
+        // Recolecto solo las filas disponibles (D=0), ignoro ocupadas (O=1) y no disponibles (N=2)
+        int[] disponibles = new int[filas];
+        int cantDisp = 0;
+        for (int fila = 0; fila < filas; fila++) {
+            if (matriz[fila][col] == 0) {
+                disponibles[cantDisp++] = fila;
             }
         }
-        return Retorno.ok(resultado, cantidadOpciones);
+        // Busco grupos de `cantidad` consecutivos en la lista de filas disponibles
+        for (int i = 0; i <= cantDisp - cantidad; i++) {
+            String opcion = "";
+            for (int j = 0; j < cantidad; j++) {
+                if (j > 0) opcion += "-";
+                // Convierto índice de fila a letra (0=A, 1=B, etc.)
+                char letra = (char) ('A' + disponibles[i + j]);
+                opcion += letra + "" + (col + 1);
+            }
+            if (!resultado.isEmpty()) resultado += "|";
+            resultado += opcion;
+            cantidadOpciones++;
+        }
     }
+    return Retorno.ok(resultado, cantidadOpciones);
+}
 }
