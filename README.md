@@ -1,5 +1,3 @@
-
-Readme · MD
 # ✈️ AED-ORT-2026 - Sistema de Gestión de Agencia de Viajes
  
 Proyecto académico desarrollado para la materia **Algoritmos y Estructuras de Datos** (ORT Uruguay, Marzo 2026). El sistema resuelve las operaciones de alta demanda de una agencia de viajes —registro y consulta de pasajeros, aeropuertos, vuelos y reservas— cumpliendo cotas de eficiencia estrictas para cada operación.
