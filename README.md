@@ -1,53 +1,42 @@
-# ✈️ AED-ORT-2026 - Sistema de Gestión de Agencia de Viajes
- 
-Proyecto académico desarrollado para la materia **Algoritmos y Estructuras de Datos** (ORT Uruguay, Marzo 2026). El sistema resuelve las operaciones de alta demanda de una agencia de viajes —registro y consulta de pasajeros, aeropuertos, vuelos y reservas— cumpliendo cotas de eficiencia estrictas para cada operación.
- 
-## 📌 Descripción general
- 
-El sistema cubre el ciclo de vida completo de un vuelo (Programado → Abierto → Cerrado → Finalizado), incluyendo reservas, check-in, overbooking y embarque. El desarrollo fue guiado por una interfaz (`Sistema`) provista por la cátedra, sin modificaciones permitidas, sobre la cual se implementó toda la lógica en `ImplementacionSistema`. El foco principal estuvo puesto en la **selección de estructuras de datos adecuadas** para cumplir los órdenes de eficiencia exigidos por operación (O(1), O(n), O(k)), sin utilizar clases prearmadas de Java como `ArrayList` o `HashMap`.
- 
-## ✅ Estado del proyecto
- 
-Las 16 operaciones especificadas en la letra (inicialización, pasajeros, aeropuertos, vuelos, reservas, check-in, embarque y consulta de disponibilidad) están **implementadas y probadas** mediante pruebas unitarias con JUnit.
- 
-## ✨ Funcionalidades
- 
-- **Pasajeros**: registro con validación de cédula por expresiones regulares, búsqueda, listados ordenados (ascendente/descendente por cédula) y filtrado por categoría (Platino, Frecuente, Estándar, Esporádico).
-- **Aeropuertos**: registro y consulta en O(1)/O(n), con cola de vuelos esperando despegue respetando el orden de llegada.
-- **Vuelos**: registro, consulta de información, y manejo de su máquina de estados (Programado, Abierto, Cerrado, Finalizado).
-- **Reservas y check-in**: reservas con soporte de overbooking (10% configurable sobre la capacidad), check-in respetando la capacidad real del vuelo.
-- **Embarque y despegue**: gestión de la cola de vuelos cerrados por aeropuerto, procesados por orden de llegada (FIFO).
-- **Disponibilidad de asientos**: consulta de butacas contiguas disponibles por clase (Primera, Ejecutiva, Turista) sobre una matriz de ocupación.
-Todas las operaciones devuelven una instancia de la clase `Retorno`, que encapsula el resultado (`OK`, distintos `ERROR_n`, o `NO_IMPLEMENTADA`) junto con un valor entero y/o String según corresponda.
- 
-## 🧩 Estructura del proyecto
- 
-```
-src/
-└── sistemaViajes/        → Interfaz Sistema, ImplementacionSistema y estructuras de datos propias
-test/
-└── sistemaViajes/        → Pruebas unitarias (JUnit)
-nbproject/                → Configuración del proyecto NetBeans
-build.xml                 → Configuración de build (Ant)
-```
- 
-## ⚙️ Estructuras de datos utilizadas
- 
-- Implementación propia de listas enlazadas y colas para el manejo de pasajeros, vuelos y colas de embarque.
-- Sin uso de colecciones estándar de Java (`ArrayList`, `HashMap`, etc.), conforme a lo exigido por la letra.
-- Selección de estructuras orientada a cumplir las restricciones de eficiencia (O(1), O(n), O(k)) indicadas para cada operación.
-## 🛠️ Tecnologías
- 
-- Java
-- NetBeans (proyecto Ant provisto por la cátedra)
-- JUnit para pruebas unitarias
-## 🚀 Cómo ejecutar el proyecto
- 
-1. Cloná el repositorio:
-```
-   git clone https://github.com/ayelenferrer/aed-ort-2026.git
-```
-2. Abrí el proyecto en NetBeans.
-3. Compilá y ejecutá el proyecto.
-4. Corré las pruebas unitarias ubicadas en la carpeta `test` para validar el comportamiento del sistema.
----
+<h1 align="center">Sistema de Agencia de Viajes</h1>
+
+<p align="center">
+  Gestión de pasajeros, aeropuertos y vuelos en Java, con estructuras de datos propias.
+</p>
+
+## Funcionalidades
+
+**Pasajeros**
+- Registro con validación de cédula
+- Búsqueda, listados ordenados y filtrado por categoría
+
+**Aeropuertos y vuelos**
+- Registro y consulta
+- Ciclo de vida del vuelo: programado, abierto, cerrado y finalizado
+
+**Reservas y embarque**
+- Reservas con sobreventa del 10 % sobre la capacidad
+- Check-in según la capacidad real del vuelo
+- Embarque y despegue por orden de llegada
+- Consulta de asientos contiguos disponibles por clase
+
+## Diseño
+
+- Listas enlazadas y colas implementadas desde cero, sin `ArrayList` ni `HashMap`
+- Estructuras elegidas para cumplir la eficiencia exigida en cada operación
+- Interfaz `Sistema` provista por la cátedra, implementada en `ImplementacionSistema`
+- 16 clases de pruebas con JUnit, una por cada grupo de operaciones
+
+## Tecnologías
+
+<kbd>Java</kbd> <kbd>JUnit</kbd> <kbd>Ant</kbd> <kbd>NetBeans</kbd>
+
+## Ejecución local
+
+1. Clonar el repositorio.
+2. Abrir el proyecto en NetBeans.
+3. Ejecutar las pruebas de la carpeta `test`.
+
+## Sobre el proyecto
+
+Proyecto académico de la materia Algoritmos y Estructuras de Datos, Universidad ORT Uruguay.
